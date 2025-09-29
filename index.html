@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akademik | Dashboard Modern</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="theme-dark">
+
+    <div class="dashboard-container" id="dashboardPage">
+        
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Akademik</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="nav-item active" data-page="beranda"><i class="fas fa-home"></i> Beranda</a></li>
+                    
+                    <li class="dropdown">
+                        <a href="#" class="nav-item dropdown-toggle" id="dataDropdown"><i class="fas fa-database"></i> Data <span class="dropdown-icon-wrapper"><i class="fas fa-caret-down dropdown-icon"></i></span></a>
+                        <ul class="dropdown-menu open" id="dataMenu">
+                            <li><a href="#" class="nav-item submenu-item" data-page="siswa"><i class="fas fa-user-graduate"></i> Siswa</a></li>
+                            <li><a href="#" class="nav-item submenu-item" data-page="kelas"><i class="fas fa-chalkboard-teacher"></i> Kelas</a></li>
+                            <li><a href="#" class="nav-item submenu-item" data-page="mapel"><i class="fas fa-book"></i> Mata Pelajaran</a></li>
+                            <li><a href="#" class="nav-item submenu-item" data-page="jurusan"><i class="fas fa-briefcase"></i> Jurusan</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content" id="mainContent">
+            
+            <header class="header">
+                <div class="header-left">
+                    <i class="fas fa-bars menu-toggle" id="menuToggle"></i>
+                    <div class="logo-text">Akademik</div>
+                </div>
+                <div class="profile-area">
+                    <button class="theme-toggle-btn" id="themeToggle">
+                        <i class="fas fa-sun" data-theme="dark"></i>
+                        <i class="fas fa-moon hidden" data-theme="light"></i>
+                    </button>
+                    
+                    <span class="profile-name">Admin</span>
+                    <div class="profile-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </header>
+
+            <section class="content-area" id="contentArea">
+                
+                <div id="berandaPage" class="page-content active-page">
+                    <h2>Beranda</h2>
+                    <p class="subtitle">Selamat datang di Sistem Informasi Akademik. Temukan informasi cepat di sini.</p>
+
+                    <div class="card search-card">
+                        <h3>Pencarian Cepat</h3>
+                        <div class="search-input-group">
+                            <input type="text" placeholder="Cari Siswa, Kelas, Mata Pelajaran, atau Jurusan...">
+                            <button class="search-btn"><i class="fas fa-search"></i> Cari</button>
+                        </div>
+                    </div>
+                    
+                    <div class="info-grid">
+                        <div class="info-card" data-page="siswa">
+                            <i class="fas fa-user-graduate"></i>
+                            <h4>Siswa</h4>
+                            <p>Lihat Data Siswa</p>
+                        </div>
+                        <div class="info-card" data-page="kelas">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <h4>Kelas</h4>
+                            <p>Lihat Data Kelas</p>
+                        </div>
+                        <div class="info-card" data-page="mapel">
+                            <i class="fas fa-book"></i>
+                            <h4>Mata Pelajaran</h4>
+                            <p>Lihat Data Mata Pelajaran</p>
+                        </div>
+                        <div class="info-card" data-page="jurusan">
+                            <i class="fas fa-briefcase"></i>
+                            <h4>Jurusan</h4>
+                            <p>Lihat Data Jurusan</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="siswaPage" class="page-content hidden-page">
+                    <h2>Data Siswa</h2>
+                    <p class="subtitle">Kelola informasi detail semua siswa di sekolah.</p>
+                    <div class="card data-table-card">
+                        <div class="card-header">
+                            <h3>Daftar Siswa</h3>
+                            <button class="add-btn" data-modal="siswa"><i class="fas fa-plus"></i> Tambah Siswa</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="siswaTable">
+                                <thead>
+                                    <tr>
+                                        <th>NIK</th>
+                                        <th>Nama Siswa</th>
+                                        <th>Jurusan</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr data-id="1">
+                                        <td>1234567890</td>
+                                        <td>Budi Santoso</td>
+                                        <td>PPLG</td>
+                                        <td>
+                                            <button class="action-btn edit" data-modal="siswa" data-id="1"><i class="fas fa-edit"></i></button>
+                                            <button class="action-btn delete"><i class="fas fa-trash-alt"></i></button>
+                                        </td>
+                                    </tr>
+                                    <tr data-id="2">
+                                        <td>0987654321</td>
+                                        <td>Citra Dewi</td>
+                                        <td>BCF</td>
+                                        <td>
+                                            <button class="action-btn edit" data-modal="siswa" data-id="2"><i class="fas fa-edit"></i></button>
+                                            <button class="action-btn delete"><i class="fas fa-trash-alt"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="kelasPage" class="page-content hidden-page">
+                    <h2>Data Kelas</h2>
+                    <p class="subtitle">Kelola daftar kelas dan wali kelas.</p>
+                    <div class="card data-table-card">
+                        <div class="card-header">
+                            <h3>Daftar Kelas</h3>
+                            <button class="add-btn" data-modal="kelas"><i class="fas fa-plus"></i> Tambah Kelas</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead><tr><th>Nama Kelas</th><th>Wali Kelas</th><th>Aksi</th></tr></thead>
+                                <tbody>
+                                    <tr><td>X PPLG 1</td><td>Adi Nugroho</td><td><button class="action-btn edit"><i class="fas fa-edit"></i></button><button class="action-btn delete"><i class="fas fa-trash-alt"></i></button></td></tr>
+                                    <tr><td>XI BCF 2</td><td>Bela Suteja</td><td><button class="action-btn edit"><i class="fas fa-edit"></i></button><button class="action-btn delete"><i class="fas fa-trash-alt"></i></button></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="mapelPage" class="page-content hidden-page">
+                    <h2>Data Mata Pelajaran</h2>
+                    <p class="subtitle">Kelola daftar mata pelajaran yang diajarkan.</p>
+                    <div class="card data-table-card">
+                        <div class="card-header">
+                            <h3>Daftar Mata Pelajaran</h3>
+                            <button class="add-btn" data-modal="mapel"><i class="fas fa-plus"></i> Tambah Mapel</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead><tr><th>Kode</th><th>Nama Mata Pelajaran</th><th>Aksi</th></tr></thead>
+                                <tbody>
+                                    <tr><td>MTK101</td><td>Matematika</td><td><button class="action-btn edit"><i class="fas fa-edit"></i></button><button class="action-btn delete"><i class="fas fa-trash-alt"></i></button></td></tr>
+                                    <tr><td>KWD102</td><td>Kewirausahaan</td><td><button class="action-btn edit"><i class="fas fa-edit"></i></button><button class="action-btn delete"><i class="fas fa-trash-alt"></i></button></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="jurusanPage" class="page-content hidden-page">
+                    <h2>Data Jurusan</h2>
+                    <p class="subtitle">Kelola daftar Jurusan yang tersedia di sekolah.</p>
+                    <div class="card data-table-card">
+                        <div class="card-header">
+                            <h3>Daftar Jurusan</h3>
+                            <button class="add-btn" data-modal="jurusan"><i class="fas fa-plus"></i> Tambah Jurusan</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead><tr><th>Kode</th><th>Nama Jurusan</th><th>Aksi</th></tr></thead>
+                                <tbody>
+                                    <tr><td>PPLG</td><td>Pengembangan Perangkat Lunak & Game</td><td><button class="action-btn edit"><i class="fas fa-edit"></i></button><button class="action-btn delete"><i class="fas fa-trash-alt"></i></button></td></tr>
+                                    <tr><td>BCF</td><td>Broadcasting dan Perfilman</td><td><button class="action-btn edit"><i class="fas fa-edit"></i></button><button class="action-btn delete"><i class="fas fa-trash-alt"></i></button></td></tr>
+                                    <tr><td>TO.TPFL</td><td>Teknik Otomotif</td><td><button class="action-btn edit"><i class="fas fa-edit"></i></button><button class="action-btn delete"><i class="fas fa-trash-alt"></i></button></td></tr>
+                                    <tr><td>ANIMASI</td><td>Animasi</td><td><button class="action-btn edit"><i class="fas fa-edit"></i></button><button class="action-btn delete"><i class="fas fa-trash-alt"></i></button></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                <p>Copyright &copy; 2025 **Naga Kalcer**. Semua Hak Dilindungi.</p>
+            </footer>
+        </main>
+    </div>
+    
+    <div id="siswaModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h3 id="modalTitle">Tambah Siswa</h3>
+        <form id="siswaForm">
+          <div class="input-group">
+            <label for="siswaNik">NIK</label>
+            <input type="text" id="siswaNik" required>
+          </div>
+          <div class="input-group">
+            <label for="siswaNama">Nama Siswa</label>
+            <input type="text" id="siswaNama" required>
+          </div>
+          <div class="input-group">
+            <label for="siswaJurusan">Jurusan</label>
+            <select id="siswaJurusan" required>
+              <option value="">Pilih Jurusan</option>
+              <option value="PPLG">PPLG</option>
+              <option value="BCF">BCF</option>
+              <option value="TO.TPFL">TO.TPFL</option>
+              <option value="ANIMASI">ANIMASI</option>
+            </select>
+          </div>
+          <button type="submit" class="submit-btn"><i class="fas fa-save"></i> Simpan</button>
+        </form>
+      </div>
+    </div>
+
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+        const menuToggle = document.getElementById('menuToggle');
+        const dataDropdown = document.getElementById('dataDropdown');
+        const dataMenu = document.getElementById('dataMenu');
+        const navLinks = document.querySelectorAll('.nav-item');
+        const pageContents = document.querySelectorAll('.page-content');
+        const infoCards = document.querySelectorAll('.info-card');
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // --- 1. Sidebar Toggle & Responsiveness ---
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            mainContent.classList.toggle('expanded');
+        });
+
+        // --- 2. Dropdown Toggle ---
+        dataDropdown.addEventListener('click', (e) => {
+            e.preventDefault();
+            dataMenu.classList.toggle('open');
+            dataDropdown.querySelector('.dropdown-icon').classList.toggle('rotate');
+        });
+        
+        // --- 3. Navigasi Halaman ---
+        function navigateToPage(pageId) {
+            // Hapus kelas aktif
+            navLinks.forEach(link => link.classList.remove('active', 'active-data'));
+            pageContents.forEach(page => page.classList.remove('active-page'));
+            
+            // Tentukan link yang aktif
+            let targetLink = document.querySelector(`.nav-item[data-page="${pageId}"]`);
+            if (!targetLink) {
+                 // Untuk link beranda yang tidak memiliki data-page
+                targetLink = document.querySelector(`.nav-item.active`); 
+            }
+            
+            // Tambahkan kelas aktif
+            if (targetLink) {
+                if (targetLink.classList.contains('submenu-item')) {
+                    targetLink.classList.add('active-data');
+                    // Aktifkan juga induknya
+                    document.getElementById('dataDropdown').classList.add('active');
+                } else {
+                    targetLink.classList.add('active');
+                }
+            }
+
+            // Tampilkan halaman
+            const targetPage = document.getElementById(pageId + 'Page');
+            if (targetPage) {
+                targetPage.classList.add('active-page');
+            }
+        }
+
+        // Event listener untuk link navigasi
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.classList.contains('dropdown-toggle')) return; 
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page') || 'beranda';
+                navigateToPage(pageId);
+                
+                // Tutup sidebar di tampilan mobile
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.add('collapsed');
+                    mainContent.classList.add('expanded');
+                }
+            });
+        });
+
+        // Event listener untuk info cards di Beranda
+        infoCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const pageId = this.getAttribute('data-page');
+                navigateToPage(pageId);
+            });
+        });
+
+
+        // --- 4. Toggle Tema Terang/Gelap ---
+        themeToggle.addEventListener('click', () => {
+            const isDark = body.classList.toggle('theme-dark');
+            body.classList.toggle('theme-light', !isDark);
+            
+            const sunIcon = themeToggle.querySelector('.fa-sun');
+            const moonIcon = themeToggle.querySelector('.fa-moon');
+            
+            sunIcon.classList.toggle('hidden', isDark);
+            moonIcon.classList.toggle('hidden', !isDark);
+        });
+
+        // --- 5. Simulasi CRUD (Modal & Aksi) ---
+        const siswaModal = document.getElementById('siswaModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const closeBtn = siswaModal.querySelector('.close-btn');
+        
+        // Buka Modal
+        document.querySelectorAll('.add-btn, .action-btn.edit').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                siswaModal.style.display = 'flex';
+                const type = e.currentTarget.classList.contains('edit') ? 'Edit' : 'Tambah';
+                modalTitle.textContent = type + ' Data Siswa';
+                
+                // Simulasi isi data untuk Edit
+                if (type === 'Edit') {
+                    const rowId = e.currentTarget.dataset.id;
+                    const row = document.querySelector(`#siswaTable tr[data-id="${rowId}"]`);
+                    // Misalnya: isi form dengan data dari baris
+                    document.getElementById('siswaNik').value = row.cells[0].textContent;
+                    document.getElementById('siswaNama').value = row.cells[1].textContent;
+                    document.getElementById('siswaJurusan').value = row.cells[2].textContent;
+                } else {
+                    document.getElementById('siswaForm').reset();
+                }
+            });
+        });
+
+        // Tutup Modal
+        closeBtn.addEventListener('click', () => {
+            siswaModal.style.display = 'none';
+        });
+
+        window.onclick = (event) => {
+            if (event.target == siswaModal) {
+                siswaModal.style.display = 'none';
+            }
+        };
+        
+        // Simulasi Hapus
+        document.querySelectorAll('.action-btn.delete').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if (confirm('Anda yakin ingin menghapus data ini?')) {
+                    e.target.closest('tr').remove();
+                    alert('Data berhasil dihapus (simulasi)!');
+                }
+            });
+        });
+        
+        // Simulasi Submit
+        document.getElementById('siswaForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Data berhasil disimpan/diperbarui (simulasi)!');
+            siswaModal.style.display = 'none';
+        });
+
+        // Default: Tampilkan Beranda saat load
+        navigateToPage('beranda');
+
+    </script>
+</body>
+</html>
